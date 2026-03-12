@@ -1,0 +1,95 @@
+<section class="form-card">
+  <div class="form-header">
+    <div class="form-icon">🎓</div>
+    <div>
+      <h2>Register Student</h2>
+      <p>Fill in the details below to add a new student</p>
+    </div>
+  </div>
+
+  <form [formGroup]="studentForm" (ngSubmit)="onSubmit()" novalidate>
+    <!-- Name -->
+    <div class="form-group" [class.has-error]="submitted && f['name'].errors">
+      <label for="name">
+        <span class="label-icon">👤</span> Student Name
+      </label>
+      <input
+        id="name"
+        type="text"
+        formControlName="name"
+        placeholder="e.g. Srini Kumar"
+        [class.input-error]="submitted && f['name'].errors"
+      />
+      <div class="error-msg" *ngIf="submitted && f['name'].errors">
+        <span *ngIf="f['name'].errors['required']">Name is required.</span>
+        <span *ngIf="f['name'].errors['minlength']">Minimum 2 characters required.</span>
+      </div>
+    </div>
+
+    <!-- Email -->
+    <div class="form-group" [class.has-error]="submitted && f['email'].errors">
+      <label for="email">
+        <span class="label-icon">✉️</span> Email Address
+      </label>
+      <input
+        id="email"
+        type="email"
+        formControlName="email"
+        placeholder="e.g. srini@example.com"
+        [class.input-error]="submitted && f['email'].errors"
+      />
+      <div class="error-msg" *ngIf="submitted && f['email'].errors">
+        <span *ngIf="f['email'].errors['required']">Email is required.</span>
+        <span *ngIf="f['email'].errors['email']">Enter a valid email address.</span>
+      </div>
+    </div>
+
+    <!-- Course -->
+    <div class="form-group" [class.has-error]="submitted && f['course'].errors">
+      <label for="course">
+        <span class="label-icon">📚</span> Course
+      </label>
+      <select
+        id="course"
+        formControlName="course"
+        [class.input-error]="submitted && f['course'].errors"
+      >
+        <option value="" disabled selected>Select a course</option>
+        <option value="B.Tech Computer Science">B.Tech Computer Science</option>
+        <option value="B.Tech Electronics">B.Tech Electronics</option>
+        <option value="B.Tech Mechanical">B.Tech Mechanical</option>
+        <option value="BCA">BCA</option>
+        <option value="MCA">MCA</option>
+        <option value="MBA">MBA</option>
+        <option value="B.Sc Data Science">B.Sc Data Science</option>
+        <option value="B.Sc Mathematics">B.Sc Mathematics</option>
+      </select>
+      <div class="error-msg" *ngIf="submitted && f['course'].errors">
+        <span *ngIf="f['course'].errors['required']">Please select a course.</span>
+      </div>
+    </div>
+
+    <!-- Phone -->
+    <div class="form-group" [class.has-error]="submitted && f['phone'].errors">
+      <label for="phone">
+        <span class="label-icon">📞</span> Phone Number
+      </label>
+      <input
+        id="phone"
+        type="tel"
+        formControlName="phone"
+        placeholder="10-digit mobile number"
+        maxlength="10"
+        [class.input-error]="submitted && f['phone'].errors"
+      />
+      <div class="error-msg" *ngIf="submitted && f['phone'].errors">
+        <span *ngIf="f['phone'].errors['required']">Phone number is required.</span>
+        <span *ngIf="f['phone'].errors['pattern']">Enter a valid 10-digit phone number.</span>
+      </div>
+    </div>
+
+    <button type="submit" class="btn-submit" id="btn-add-student">
+      <span class="btn-icon">＋</span> Add Student
+    </button>
+  </form>
+</section>

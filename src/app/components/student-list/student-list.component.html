@@ -1,0 +1,58 @@
+<section class="list-card">
+  <div class="list-header">
+    <div>
+      <h2>Registered Students</h2>
+      <p>{{ students().length }} student{{ students().length !== 1 ? 's' : '' }} enrolled</p>
+    </div>
+    <div class="badge" [class.badge-empty]="students().length === 0">
+      {{ students().length }}
+    </div>
+  </div>
+
+  <!-- Empty State -->
+  <div class="empty-state" *ngIf="students().length === 0">
+    <div class="empty-icon">🎒</div>
+    <h3>No Students Yet</h3>
+    <p>Register a student using the form on the left to get started.</p>
+  </div>
+
+  <!-- Table -->
+  <div class="table-wrapper" *ngIf="students().length > 0">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Course</th>
+          <th>Phone</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let student of students(); let i = index" class="student-row">
+          <td class="serial">{{ i + 1 }}</td>
+          <td>
+            <div class="student-name">
+              <div class="avatar">{{ student.name.charAt(0).toUpperCase() }}</div>
+              <span>{{ student.name }}</span>
+            </div>
+          </td>
+          <td class="email-cell">{{ student.email }}</td>
+          <td><span class="course-badge">{{ student.course }}</span></td>
+          <td>{{ student.phone }}</td>
+          <td>
+            <button
+              class="btn-delete"
+              (click)="delete(student.id)"
+              id="btn-delete-{{ student.id }}"
+              title="Remove student"
+            >
+              🗑 Delete
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
